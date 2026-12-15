@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:03,200
+Your agents. Your workflow.
+
+2
+00:00:03,200 --> 00:00:06,800
+Pick a model per role. One model can fill several roles.
+
+3
+00:00:06,800 --> 00:00:11,600
+For research, pass the question to a second agent for a methods review.
+
+4
+00:00:11,600 --> 00:00:16,400
+For a launch, draft the announcement and the demo script in parallel.
+
+5
+00:00:16,400 --> 00:00:20,400
+Save a workflow locally. Change the roles or order next time.
+
+6
+00:00:20,400 --> 00:00:24,800
+For a coding task, ask two agents for fixes and a third to compare.
+
+7
+00:00:24,800 --> 00:00:29,200
+One test catches the difference. The first fix counts zero minutes as a day.
+
+8
+00:00:29,200 --> 00:00:32,800
+After peer review, changing ≤ to < makes both fixes pass.
+
+9
+00:00:32,800 --> 00:00:36,400
+Inspect the diff and decide whether to apply a change.
+
+10
+00:00:36,400 --> 00:00:40,400
+Try the offline planner. Pick a task and build your own team.
+
+11
+00:00:40,400 --> 00:00:43,600
+RelayDesk for Windows. Build a team around your task.
