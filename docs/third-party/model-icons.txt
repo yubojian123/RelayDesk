@@ -1,0 +1,12 @@
+Model marks identify their respective integrations in RelayDesk.
+The OpenAI Blossom is sourced from the official OpenAI logo bundle:
+https://openai.com/brand/
+The DeepSeek whale is rasterized from the official DeepSeek integration icon:
+https://github.com/deepseek-ai/awesome-deepseek-integration/tree/main/docs/_logo%20svg
+The Claude starburst is sourced from the Claude website icon:
+https://claude.com/icon.png
+
+Gemini, Qwen, GLM (Zhipu), Kimi, Doubao, MiniMax, Grok, and Mistral marks
+come from the light variant of @lobehub/icons-static-png 2.13.0.
+https://github.com/lobehub/lobe-icons
+See Lobe-Icons-LICENSE.txt for the MIT license and copyright notice.
