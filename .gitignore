@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+*.log
+Thumbs.db
+.DS_Store
+local-ai-group-state*/
+RelayDesk.exe
+_internal/
+*.zip

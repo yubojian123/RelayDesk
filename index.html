@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="在 RelayDesk 里组建智能体团队，按任务选模型、调整分工和顺序，试试不同的协作方式。">
+  <title>RelayDesk · 产品导览</title>
+  <link rel="icon" href="assets/logo.png">
+  <style>
+    :root {
+      --ink: #171b2b;
+      --text: #464d62;
+      --quiet: #616a7e;
+      --line: #e3e6ee;
+      --accent: #5353be;
+      --tint: #f0f0ff;
+      --margin: clamp(24px, 4vw, 72px);
+      --width: min(1370px, 100% - 2 * var(--margin), 145vh + 40px);
+      color: var(--ink);
+      background: white;
+      font: 15px/1.65 "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    * {box-sizing: border-box}
+    body, h1, h2, p, figure {margin: 0}
+    button {font: inherit; color: inherit; border: 0; cursor: pointer; background: transparent; padding: 0; -webkit-tap-highlight-color: transparent}
+    button:disabled {cursor: default}
+    button, summary {touch-action: manipulation}
+    button:focus-visible, [tabindex]:focus-visible {outline: 3px solid #6366d9; outline-offset: 3px}
+    button:not(:disabled):active {transform: translateY(1px)}
+    [hidden] {display: none !important}
+    svg {width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; flex: none}
+    img {display: block}
+    .symbols {position: absolute; height: 0; width: 0; overflow: hidden}
+    .bar {border-bottom: 1px solid #edeef4}
+    .bar-inner {width: var(--width); margin: auto; height: 75px; display: flex; align-items: center; justify-content: space-between; gap: 12px}
+    .branding {display: flex; align-items: center; gap: 10px}
+    .branding img {width: 33px; height: 33px; border-radius: 9px}
+    .wordmark {font-size: 21px; font-weight: 720; letter-spacing: -.8px}
+    .section {font-size: 13px; border-left: 1px solid var(--line); margin-left: 6px; padding-left: 16px; line-height: 20px; color: var(--quiet)}
+    .tools {display: flex; align-items: center; gap: 20px}
+    .version {font-variant-numeric: tabular-nums; color: var(--quiet); font-size: 13px}
+    .watch {display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 14px; background: var(--tint); color: var(--accent); font-size: 13px; font-weight: 600; border-radius: 10px; white-space: nowrap}
+    .watch:hover {background: #e5e5ff}
+    .watch svg {width: 13px; height: 13px; fill: currentColor}
+    .duration {font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 500; color: #595b91}
+    .langs {display: flex; align-items: center; background: #f4f5f9; border: 1px solid #ecedf2; border-radius: 10px; padding: 3px; gap: 2px}
+    .langs button {font-size: 12px; line-height: 30px; padding: 0 13px; color: var(--quiet); border-radius: 7px; font-weight: 550}
+    .langs button[aria-pressed=true] {background: white; color: var(--ink); box-shadow: 0 1px 3px #23295016}
+    .langs button:hover {color: var(--accent)}
+    main {
+      width: var(--width); margin: auto;
+      min-height: calc(100vh - 76px);
+      display: grid; grid-template-columns: clamp(245px, 24%, 326px) minmax(0, 1fr);
+      column-gap: clamp(38px, 4vw, 70px); row-gap: 18px;
+      grid-template-rows: auto auto auto; align-content: center;
+      padding-block: clamp(26px, 5vh, 64px);
+    }
+    .story {grid-area: 1/1; align-self: start; padding-top: 6px}
+    .kicker {display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 630; color: var(--accent)}
+    .kicker svg {width: 18px; height: 18px}
+    h1 {font-size: clamp(30px, 2.65vw, 41px); font-weight: 700; line-height: 1.28; letter-spacing: -.05em; margin: 16px 0; text-wrap: balance}
+    :lang(en) h1 {line-height: 1.14; letter-spacing: -.037em}
+    .question {font-size: 15px; color: var(--text); max-width: 34em; font-variant-numeric: tabular-nums; text-wrap: pretty}
+    .steps {grid-area: 2/1; display: flex; align-self: center; flex-direction: column; gap: 5px; padding-block: 9px}
+    .step {touch-action: auto; display: flex; align-items: center; font-weight: 550; text-align: left; color: var(--text); gap: 16px; padding: 12px 14px; min-height: 48px; border-radius: 11px; line-height: 1.35}
+    .step .num {font: 550 13px/1.2 Consolas, "SFMono-Regular", monospace; color: var(--quiet); letter-spacing: -.05em}
+    .step svg {margin-left: auto; width: 16px; height: 16px; opacity: 0}
+    .step:hover {background: #f7f8fa; color: var(--ink)}
+    .step[aria-selected=true] {background: var(--tint); color: var(--accent); font-weight: 650}
+    .step[aria-selected=true] .num {color: inherit}
+    .step[aria-selected=true] svg {opacity: 1}
+    .disclosure {grid-area: 3/1; display: flex; align-items: flex-start; gap: 8px; border-top: 1px solid var(--line); padding-block: 16px 3px; color: var(--quiet); font-size: 12px; line-height: 1.75; align-self: end}
+    .disclosure svg {margin-top: 3px; width: 15px; height: 15px}
+    .scene {grid-area: 1/2/4/3; min-width: 0; align-self: center}
+    .frame {
+      display: block; position: relative; isolation: isolate; width: 100%;
+      border: 1px solid #dce0eb; box-shadow: 0 1px 4px #282e4909, 0 12px 38px -14px #1a224028;
+      border-radius: 15px; overflow: hidden; cursor: zoom-in; background: white;
+    }
+    .frame img {width: 100%; height: auto; aspect-ratio: auto 1160/760; cursor: zoom-in}
+    .enlarge {position: absolute; right: 12px; bottom: 12px; border: 1px solid var(--line); background: #ffffffed; color: var(--text); display: grid; place-items: center; border-radius: 9px; width: 35px; height: 35px; box-shadow: 0 2px 10px #20274815; opacity: 0; transition: opacity .15s}
+    .frame:hover .enlarge, .frame:focus-visible .enlarge {opacity: 1}
+    .enlarge svg {width: 16px; height: 16px}
+    .caption {display: flex; gap: 20px; justify-content: space-between; align-items: center; padding-top: 22px}
+    .copy {min-width: 0; max-width: 51em}
+    .counter {display: flex; align-items: center; gap: 11px}
+    .progress {color: var(--accent); font: 600 12px/1.5 Consolas, "SFMono-Regular", monospace; white-space: nowrap}
+    h2 {font-size: clamp(16px, 1.3vw, 19px); font-weight: 650; letter-spacing: -.025em; line-height: 1.45; text-wrap: pretty}
+    .explanation {color: var(--text); font-size: 14px; margin-top: 5px; text-wrap: pretty}
+    .controls {display: flex; flex: none; gap: 8px; align-items: center}
+    .controls button, .dialog-bar button {display: inline-flex; gap: 8px; align-items: center; justify-content: center; border-radius: 10px; height: 40px; min-width: 40px; border: 1px solid var(--line); font-size: 14px; font-weight: 550}
+    .controls button:hover:not(:disabled), .dialog-bar button:hover {background: #f6f7fc; color: var(--accent)}
+    .controls button:disabled {color: #aaafbd}
+    .controls .next {padding: 0 16px; background: var(--ink); border-color: var(--ink); color: white}
+    .controls .next:hover:not(:disabled) {background: #32384b; border-color: #32384b; color: white}
+    .controls svg {width: 17px; height: 17px}
+    dialog {background: white; color: var(--ink); width: min(96vw, 1600px); max-width: 100%; height: 94vh; height: 94dvh; max-height: 100%; padding: 0; border: 0; border-radius: 16px; box-shadow: 0 25px 80px #0b15344a}
+    dialog::backdrop {background: #121725b3; backdrop-filter: blur(4px)}
+    dialog[open] {display: flex; flex-direction: column}
+    body:has(dialog[open]) {overflow: hidden}
+    .dialog-bar {padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line)}
+    .dialog-bar h2 {font-size: 16px; min-width: 0; line-height: 1.35}
+    .dialog-bar .compact {padding-inline: 12px; font-size: 13px; white-space: nowrap}
+    .canvas {min-height: 0; flex: 1; overflow: auto; overscroll-behavior: contain; background: #f1f3f8; outline-offset: -3px !important}
+    .canvas img {width: 100%; height: 100%; object-fit: contain; object-position: center; cursor: zoom-in}
+    .canvas.zoomed img {width: max(130%, 1100px); height: auto; cursor: zoom-out}
+    @media (min-width: 921px) {
+      .explanation {min-height: 3.3em}
+    }
+    @media (min-width: 921px) and (max-height: 780px) {
+      :root {--width: min(1240px, 100% - 2 * var(--margin), 148vh + 40px)}
+      .bar-inner {height: 61px}
+      main {min-height: calc(100vh - 62px); padding-block: 23px; row-gap: 11px}
+      h1 {margin-block: 10px; font-size: 31px}
+      .story {padding-top: 0}
+      .step {min-height: 42px; padding-block: 9px; font-size: 14px}
+      .caption {padding-top: 16px}
+      .question, .explanation {font-size: 14px}
+    }
+    @media (min-width: 921px) and (max-height: 620px) {
+      :root {--width: min(1080px, 100% - 2 * var(--margin))}
+      main {align-content: start}
+    }
+    @media (max-width: 920px) {
+      :root {--margin: clamp(18px, 3.8vw, 30px); --width: calc(100% - 2 * var(--margin))}
+      .bar-inner {height: 62px}
+      main {grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto; gap: 20px; padding-block: 28px; align-content: start; min-height: 0}
+      .story {padding: 0}
+      h1 {font-size: 30px; margin-block: 8px; letter-spacing: -.04em}
+      h1 br {display: none}
+      .question {max-width: none; font-size: 14px}
+      .steps {grid-area: 2/1; flex-direction: row; overflow: auto; scrollbar-width: none; padding: 0; border-bottom: 1px solid var(--line); gap: 18px; margin-inline: calc(0px - var(--margin)); padding-inline: var(--margin)}
+      .steps::-webkit-scrollbar {display: none}
+      .step {flex: none; font-size: 14px; gap: 7px; white-space: nowrap; border-radius: 0; padding: 10px 0 12px; border-bottom: 2px solid transparent; min-height: 44px}
+      .step[aria-selected=true] {border-bottom-color: var(--accent); background: none}
+      .step:focus-visible {outline-offset: -3px}
+      .step svg {display: none}
+      .step .num {font-size: 12px}
+      .scene {grid-area: 3/1}
+      .disclosure {grid-area: 4/1; padding-block: 13px 0}
+      .enlarge {opacity: 1; bottom: 7px; right: 7px; width: 28px; height: 28px}
+      .caption {gap: 15px; padding-top: 16px}
+      .frame {border-radius: 12px}
+    }
+    @media (max-width: 600px) {
+      .bar-inner {height: 57px}
+      .branding {gap: 7px}
+      .branding img {width: 27px; height: 27px}
+      .wordmark {font-size: 18px}
+      .tools {gap: 10px}
+      .version {font-size: 11px}
+      .section {display: none}
+      .langs {padding: 2px}
+      .langs button {padding-inline: 9px}
+      .kicker {font-size: 12px}
+      h1 {font-size: clamp(24px, 6.5vw, 29px)}
+      main {gap: 15px; padding-block: 22px}
+      .caption {flex-direction: column; align-items: stretch; gap: 14px}
+      .caption .controls {justify-content: flex-end}
+      .dialog-bar {padding: 10px; gap: 7px; flex-wrap: wrap}
+      .dialog-bar h2 {font-size: 14px}
+      .dialog-bar .controls {gap: 6px}
+      .dialog-bar button {height: 35px; min-width: 35px}
+      dialog {width: 100%; height: 100vh; height: 100dvh; border-radius: 0}
+    }
+    #player {width: min(96vw, 1440px, 165vh - 120px); width: min(96vw, 1440px, 165dvh - 120px); height: auto}
+    #player video {display: block; width: 100%; aspect-ratio: 16/9; background: black; outline-offset: -3px}
+    #video-error {padding: 12px 18px; color: var(--text); font-size: 14px}
+    #video-file {color: var(--accent)}
+    @media (max-width: 600px) {
+      .watch {height: 36px; padding: 0 10px; font-size: 12px; gap: 5px}
+      #player {width: 100vw}
+    }
+    @media (max-width: 495px) {
+      .version, .duration {display: none}
+    }
+    @media (max-width: 380px) {
+      .tools, .bar-inner {gap: 6px}
+      .langs button {padding-inline: 6px}
+      .watch {padding-inline: 7px}
+    }
+    @media (max-width: 345px) {
+      .watch svg {display: none}
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {transition: none !important; scroll-behavior: auto !important}
+    }
+  </style>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10A9 9 0 1 1 5 18"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M4 4l6 6m10 4v6h-6m6 0-6-6"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+    <symbol id="paths" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1.8"/><rect x="15" y="15" width="6" height="6" rx="1.8"/><path d="M9 6h5a4 4 0 0 1 4 4v5m-3 3h-5a4 4 0 0 1-4-4V9"/></symbol>
+  </svg>
+  <header class="bar">
+    <div class="bar-inner">
+      <div class="branding">
+        <img alt="" src="assets/logo.png" width="33" height="33">
+        <span class="wordmark">RelayDesk</span>
+        <span class="section" id="section">产品导览</span>
+      </div>
+      <div class="tools">
+        <span class="version">v0.6.0</span>
+        <button class="watch" id="watch" aria-haspopup="dialog" aria-controls="player">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3Q4 1 6 2L17 9Q18.5 10 17 11L6 18Q4 19 4 17Z"/></svg>
+          <span id="watch-label">播放短片</span><span class="duration">0:44</span>
+        </button>
+        <div class="langs" role="group" aria-label="语言" id="langs">
+          <button lang="zh-CN" id="zh" aria-pressed="true">中文</button>
+          <button lang="en" id="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <section id="builder" aria-labelledby="hero-title">
+    <aside class="lead">
+      <div class="kicker"><svg aria-hidden="true"><use href="#paths"/></svg><span data-word="kicker"></span></div>
+      <h1 id="hero-title"><span data-word="title"></span><br><span data-word="title2"></span></h1>
+      <p class="question" data-word="deck"></p>
+      <nav id="presets"></nav>
+      <button id="case"><span data-word="demo"></span><svg aria-hidden="true"><use href="#right"/></svg></button>
+    </aside>
+    <div class="workspace">
+      <div class="worktop">
+        <label class="goal"><span class="goal-label" data-word="goal"></span>
+          <input id="goal" type="text" maxlength="200" autocomplete="off" spellcheck="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l5-1L21 7a2 2 0 0 0-5-5L4 14z"/></svg>
+        </label>
+        <div class="plan-head">
+          <div class="plan-tabs">
+            <button id="seq"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="9" width="6" height="6" rx="1"/><rect x="16" y="9" width="6" height="6" rx="1"/><path d="M8 12h8"/></svg><span data-word="seq"></span></button>
+            <button id="par"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 7v5m-7 4v-4h14v4"/></svg><span data-word="par"></span></button>
+          </div>
+          <button id="add"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span data-word="add"></span></button>
+        </div>
+      </div>
+      <div class="plan-body">
+        <p class="logic" id="logic"></p>
+        <div id="roles"></div>
+        <div id="finish"></div>
+      </div>
+      <footer class="work-bottom">
+        <p data-word="notice"></p>
+        <button id="copy-plan"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span data-word="copy"></span></button>
+      </footer>
+    </div>
+  </section>
+  <dialog id="edit-role" class="plan-dialog" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <div class="dialog-bar"><h2 id="edit-title"></h2><button type="button" id="edit-x"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
+      <div class="fields">
+        <label id="name-row"><span data-word="name"></span><input id="role-name" maxlength="48" required></label>
+        <label><span data-word="model"></span><select id="role-model"></select></label>
+        <label id="info-row"><span data-word="instructions"></span><textarea id="role-info" rows="4" maxlength="800"></textarea></label>
+        <label id="position-row"><span data-word="position"></span><select id="role-position"></select></label>
+        <label id="result-row"><span data-word="result"></span><select id="result"><option value="summary" data-word="summary"></option><option value="actions" data-word="actions"></option></select></label>
+      </div>
+      <div class="dialog-foot"><button type="button" id="remove-role" data-word="remove"></button><button type="button" id="discard" data-word="cancel"></button><button class="primary" data-word="save" type="submit"></button></div>
+    </form>
+  </dialog>
+  <dialog id="plan-preview" class="plan-dialog" aria-labelledby="brief-title">
+    <div class="dialog-bar"><h2 id="brief-title" data-word="preview"></h2><button id="close-preview"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
+    <div class="fields"><p id="copy-guide" data-word="guide"></p><textarea id="brief" rows="10" readonly aria-labelledby="brief-title"></textarea></div>
+    <div class="dialog-foot"><span id="copy-status" role="status"></span><button id="copy-text" class="primary" data-word="doCopy"></button></div>
+  </dialog>
+
+  <main id="walk" hidden>
+    <div class="story"><button id="back-plan" class="back-plan"><svg aria-hidden="true"><use href="#left"/></svg><span id="back-label">试排分工</span></button>
+      <div class="kicker"><svg aria-hidden="true"><use href="#paths"/></svg><span id="kicker">多模型协作</span></div>
+      <h1 id="title">两份修复，<br>哪份能通过测试？</h1>
+      <p class="question" id="intro">从 23:50 到次日 00:10 应计 20 分钟。起止时刻相同，应计 0 分钟。</p>
+    </div>
+    <nav id="steps" class="steps" role="tablist" aria-label="导览步骤" aria-orientation="vertical"></nav>
+    <figure id="panel" class="scene" role="tabpanel">
+      <button class="frame" id="expand-image" aria-haspopup="dialog" aria-label="放大截图">
+        <img id="screen" src="assets/01-team.png" alt="RelayDesk 协作模型页">
+        <span class="enlarge"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+      </button>
+      <figcaption class="caption">
+        <div class="copy" aria-live="polite" aria-atomic="true">
+          <div class="counter"><span class="progress" id="progress">01 / 05</span><h2 id="caption-title">分配子任务</h2></div>
+          <p class="explanation" id="caption">Claude 和 Codex 各自修复同一个计时错误，DeepSeek 汇总两份方案。</p>
+        </div>
+        <div class="controls">
+          <button id="prev" aria-label="上一步" disabled><svg aria-hidden="true"><use href="#left"/></svg></button>
+          <button id="next" class="next"><span id="next-label">下一步</span><svg aria-hidden="true"><use id="next-icon" href="#right"/></svg></button>
+        </div>
+      </figcaption>
+    </figure>
+    <aside class="disclosure"><svg aria-hidden="true"><use href="#info"/></svg><span id="disclosure">模型回复和用量为模拟数据。代码测试在临时 Git 仓库中实际执行。</span></aside>
+  </main>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <header class="dialog-bar">
+      <h2 id="viewer-title" aria-live="polite"></h2>
+      <div class="controls">
+        <button id="view-prev"><svg aria-hidden="true"><use href="#left"/></svg></button>
+        <button id="view-next"><svg aria-hidden="true"><use href="#right"/></svg></button>
+        <button class="compact" id="zoom"></button>
+        <button id="close"><svg aria-hidden="true"><use href="#x"/></svg></button>
+      </div>
+    </header>
+    <div class="canvas" id="canvas" tabindex="0" role="region"><img id="large" alt=""></div>
+  </dialog>
+  <dialog id="player" aria-labelledby="video-title">
+    <header class="dialog-bar">
+      <h2 id="video-title">RelayDesk · 多模型协作</h2>
+      <button id="stop" aria-label="关闭视频"><svg aria-hidden="true"><use href="#x"/></svg></button>
+    </header>
+    <video id="film" controls playsinline preload="none" aria-labelledby="video-title"></video>
+    <p id="video-error" hidden role="alert"><span id="video-message"></span> <a id="video-file" href="assets/relaydesk-demo.mp4"></a></p>
+  </dialog>
+  <script src="studio.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const images = ["01-team", "02-review", "03-trials", "04-retest", "05-diff"];
+      const strings = {
+        zh: {
+          section: "产品导览", language: "语言", kicker: "案例回放 · 项目子代理", title: ["两份修复，", "哪份能通过测试？"],
+          watch: "播放短片", stop: "关闭视频", videoError: "浏览器无法播放短片。", videoFile: "打开 MP4 文件",
+          intro: "从 23:50 到次日 00:10 应计 20 分钟。起止时刻相同，应计 0 分钟。",
+          disclosure: "模型回复和用量为模拟数据。代码测试在临时 Git 仓库中实际执行。",
+          nav: "导览步骤", prev: "上一步", next: "下一步", again: "从头看", open: "放大截图", close: "关闭大图",
+          fit: "适应窗口", zoom: "放大细节", region: "截图，可用方向键滚动",
+          steps: [
+            ["分配子任务", "让两个模型独立解题", "Claude 和 Codex 各自修复同一个计时错误，DeepSeek 汇总两份方案。", "RelayDesk 协作模型页，分工栏中依次是 Claude、Codex 和 DeepSeek。"],
+            ["并排审阅", "两份方案都算出了 20 分钟", "Claude 给跨夜班次补一天，Codex 把分钟差对 1,440 取模。输入 08:00 到 08:00，还会得到同一个答案吗？", "并排展示 Claude 和 Codex 的修复思路以及 DeepSeek 的汇总。"],
+            ["验证副本", "用同一组测试检验两份草稿", "从同一次 Git 提交创建两个副本，各跑三项测试。Claude 把相同时刻算成了 24 小时，Codex 的方案三项都通过。", "副本验证看板，第一份草稿未通过，另一份通过，右侧显示测试输出。"],
+            ["交叉复核", "Codex 复核，Claude 修正判断条件", "Claude 根据复核意见，把 ≤ 改成了 <。只有结束时刻更早才补一天。复测后，两份方案都通过了三项测试。", "修复后的测试输出，两个子代理均显示已通过。"],
+            ["确认改动", "最后由你决定写入哪一份", "逐行核对差异，再确认要应用的草稿。你也可以保留原文件，继续比较两份实现。", "RelayDesk 文件差异预览，标出准备移除和新增的代码。"]
+          ]
+        },
+        en: {
+          section: "Product tour", language: "Language", kicker: "Example · Project agents", title: ["Two fixes. ", "Which one passes?"],
+          watch: "Watch video", stop: "Close video", videoError: "Your browser couldn't play this video.", videoFile: "Open the MP4 file",
+          intro: "A shift from 23:50 to 00:10 lasts 20 minutes. Identical start and end times should count as zero.",
+          disclosure: "Model replies and usage figures are simulated. The tests ran in a temporary Git repository.",
+          nav: "Tour steps", prev: "Previous step", next: "Next", again: "Restart", open: "Enlarge screenshot", close: "Close viewer",
+          fit: "Fit to window", zoom: "Zoom in", region: "Screenshot. Use arrow keys to scroll.",
+          steps: [
+            ["Assign roles", "Give two agents the same bug", "Claude and Codex each draft a fix for the night shift calculation. DeepSeek summarizes both approaches.", "RelayDesk’s model picker with Claude, Codex and DeepSeek assigned to the three roles."],
+            ["Compare drafts", "Both fixes give 20 minutes", "Claude adds a day for overnight shifts. Codex uses the minute difference modulo 1,440. Will they still agree for 08:00 to 08:00?", "Claude and Codex proposals side by side above the DeepSeek summary."],
+            ["Test both copies", "Run the same three tests on each draft", "Both copies start from the same Git commit. Claude counts identical times as 24 hours. The Codex draft passes all three tests.", "The verification panel shows one failed draft, one passing draft and the test output."],
+            ["Cross-review", "Codex reviews the failure and Claude revises", "Claude changes ≤ to < so only an earlier end time adds a day. Both drafts now pass all three tests.", "The test console shows that both drafts now pass."],
+            ["Review the diff", "Choose what goes into your project", "Inspect the diff line by line before approving a draft. You can also leave the original file untouched and keep comparing.", "The diff preview highlights the lines that would be removed and added."]
+          ]
+        }
+      };
+      const $ = id => document.getElementById(id);
+      const narrow = matchMedia("(max-width: 920px)");
+      const viewer = $("viewer");
+      const player = $("player");
+      const film = $("film");
+      const nav = $("steps");
+      const limit = images.length - 1;
+      const pad = n => String(n).padStart(2, "0");
+      let lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "zh";
+      let index = /^#[1-5]$/.test(location.hash) ? Number(location.hash.slice(1)) - 1 : 0;
+      const planner = createStudio();
+      let replay = /^#[1-5]$/.test(location.hash);
+      const tabs = images.map((name, i) => {
+        const button = document.createElement("button");
+        button.id = "step-" + (i + 1);
+        button.className = "step";
+        button.setAttribute("role", "tab");
+        button.setAttribute("aria-controls", "panel");
+        button.innerHTML = '<span class="num">' + pad(i + 1) + '</span><span></span><svg aria-hidden="true"><use href="#right"/></svg>';
+        button.addEventListener("click", () => show(i));
+        nav.append(button);
+        return button;
+      });
+      function align() {
+        nav.setAttribute("aria-orientation", narrow.matches ? "horizontal" : "vertical");
+        if (!narrow.matches) return;
+        const target = tabs[index].getBoundingClientRect();
+        const edge = nav.getBoundingClientRect();
+        nav.scrollLeft += (target.left + target.right - edge.left - edge.right) / 2;
+      }
+      function updateLocation() {
+        if (location.protocol === "file:") return;
+        const url = new URL(location.href);
+        if (lang === "en") url.searchParams.set("lang", "en");
+        else url.searchParams.delete("lang");
+        url.hash = replay ? String(index + 1) : "plan";
+        try {history.replaceState(null, "", url)} catch {}
+      }
+      function show(next, focus = false) {
+        const text = strings[lang];
+        index = Math.max(0, Math.min(limit, next));
+        const step = text.steps[index];
+        tabs.forEach((tab, i) => {
+          tab.setAttribute("aria-selected", String(i === index));
+          tab.tabIndex = i === index ? 0 : -1;
+          tab.children[1].textContent = text.steps[i][0];
+        });
+        $("panel").setAttribute("aria-labelledby", tabs[index].id);
+        $("screen").src = "assets/" + images[index] + ".png";
+        $("screen").alt = step[3];
+        $("progress").textContent = pad(index + 1) + " / " + pad(images.length);
+        $("caption-title").textContent = step[1];
+        $("caption").textContent = step[2];
+        $("prev").disabled = $("view-prev").disabled = index === 0;
+        $("view-next").disabled = index === limit;
+        $("next-label").textContent = index === limit ? text.again : text.next;
+        $("next-icon").setAttribute("href", index === limit ? "#again" : "#right");
+        if (viewer.open) {
+          refreshViewer();
+          if (document.activeElement === document.body) $("close").focus();
+        } else if (focus) tabs[index].focus({preventScroll: true});
+        align();
+        updateLocation();
+      }
+      function translate(language) {
+        lang = language;
+        const text = strings[lang];
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+        document.title = "RelayDesk · " + text.section;
+        $("zh").setAttribute("aria-pressed", String(lang === "zh"));
+        $("en").setAttribute("aria-pressed", String(lang === "en"));
+        $("langs").setAttribute("aria-label", text.language);
+        $("watch-label").textContent = text.watch;
+        $("video-title").textContent = "RelayDesk · " + (lang==="zh" ? "自定义多智能体协作" : "Your multi-agent workflow");
+        $("stop").setAttribute("aria-label", text.stop);
+        $("video-message").textContent = text.videoError;
+        $("video-file").textContent = text.videoFile;
+        nav.setAttribute("aria-label", text.nav);
+        for (const key of ["section", "kicker", "intro", "disclosure"]) $(key).textContent = text[key];
+        $("title").replaceChildren(text.title[0], document.createElement("br"), text.title[1]);
+        for (const [id, key] of [["prev","prev"],["expand-image","open"],["close","close"],["view-prev","prev"],["view-next","next"],["canvas","region"]]) {
+          $(id).setAttribute("aria-label", text[key]);
+          if (id !== "canvas") $(id).title = text[key];
+        }
+        $("back-label").textContent = lang === "zh" ? "返回分工体验" : "Back to the planner";
+        planner.translate(lang);
+        show(index);
+      }
+      function zoom(value) {
+        $("canvas").classList.toggle("zoomed", value);
+        $("zoom").textContent = value ? strings[lang].fit : strings[lang].zoom;
+        $("canvas").scrollTo(0, 0);
+      }
+      function refreshViewer() {
+        $("viewer-title").textContent = pad(index + 1) + " / " + pad(images.length) + " · " + strings[lang].steps[index][0];
+        $("large").src = $("screen").src;
+        $("large").alt = $("screen").alt;
+        zoom(narrow.matches);
+      }
+      $("expand-image").addEventListener("click", () => {
+        viewer.showModal();
+        refreshViewer();
+        $("close").focus({preventScroll: true});
+      });
+      viewer.addEventListener("close", () => $("expand-image").focus({preventScroll: true}));
+      for (const modal of [viewer, player]) {
+        modal.addEventListener("click", event => {
+          if (event.target !== modal) return;
+          const box = modal.getBoundingClientRect();
+          if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) modal.close();
+        });
+      }
+      $("watch").addEventListener("click", () => {
+        $("video-error").hidden = true;
+        player.showModal();
+        film.src = $("video-file").href;
+        film.play().catch(error => {
+          if (player.open && error.name !== "AbortError" && error.name !== "NotAllowedError") $("video-error").hidden = false;
+        });
+        film.focus({preventScroll: true});
+      });
+      film.addEventListener("error", () => {
+        if (player.open) $("video-error").hidden = false;
+      });
+      $("stop").addEventListener("click", () => player.close());
+      player.addEventListener("close", () => {
+        film.pause();
+        film.removeAttribute("src");
+        film.load();
+        $("watch").focus({preventScroll: true});
+      });
+      $("close").addEventListener("click", () => viewer.close());
+      $("zoom").addEventListener("click", () => {
+        zoom(!$("canvas").classList.contains("zoomed"));
+        $("canvas").focus({preventScroll: true});
+      });
+      $("large").addEventListener("click", event => {
+        const image = event.currentTarget, canvas = $("canvas");
+        const box = image.getBoundingClientRect();
+        const factor = Math.min(box.width / image.naturalWidth, box.height / image.naturalHeight);
+        const x = .5 + (event.clientX - box.left - box.width / 2) / (image.naturalWidth * factor);
+        const y = .5 + (event.clientY - box.top - box.height / 2) / (image.naturalHeight * factor);
+        zoom(!canvas.classList.contains("zoomed"));
+        if (canvas.classList.contains("zoomed")) {
+          canvas.scrollTo(x * image.clientWidth - canvas.clientWidth / 2, y * image.clientHeight - canvas.clientHeight / 2);
+        }
+      });
+      $("prev").addEventListener("click", () => {
+        show(index - 1);
+        if (index === 0) $("next").focus({preventScroll: true});
+      });
+      $("next").addEventListener("click", () => show(index === limit ? 0 : index + 1));
+      $("view-prev").addEventListener("click", () => {
+        show(index - 1);
+        if (index === 0) $("view-next").focus({preventScroll: true});
+      });
+      $("view-next").addEventListener("click", () => {
+        show(index + 1);
+        if (index === limit) $("view-prev").focus({preventScroll: true});
+      });
+      $("zh").addEventListener("click", () => translate("zh"));
+      $("en").addEventListener("click", () => translate("en"));
+      document.addEventListener("keydown", event => {
+        if (!replay || player.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const currentTab = nav.contains(document.activeElement);
+        if (viewer.open && document.activeElement === $("canvas") && $("canvas").classList.contains("zoomed")) return;
+        let target;
+        if (event.key === "ArrowLeft" || (currentTab && event.key === "ArrowUp")) target = index - 1;
+        else if (event.key === "ArrowRight" || (currentTab && event.key === "ArrowDown")) target = index + 1;
+        else if (currentTab && event.key === "Home") target = 0;
+        else if (currentTab && event.key === "End") target = limit;
+        else return;
+        event.preventDefault();
+        if (currentTab) target = (target + images.length) % images.length;
+        show(target, currentTab);
+      });
+      window.addEventListener("resize", align);
+      function changeView(caseMode,step,focus=false){
+        replay=caseMode;
+        $("builder").hidden = replay;
+        $("walk").hidden = !replay;
+        if (replay) show(step);
+        else updateLocation();
+        if(focus) {
+          window.scrollTo(0,0);
+          $(replay ? "back-plan" : "case").focus({preventScroll:true});
+        }
+      }
+      $("case").onclick=()=>changeView(true,0,true);
+      $("back-plan").onclick=()=>changeView(false,0,true);
+      window.addEventListener("hashchange", () => {
+        const ok=/^#[1-5]$/.test(location.hash);
+        changeView(ok,ok?Number(location.hash.slice(1))-1:0);
+      });
+      translate(lang);
+      changeView(replay,index);
+    })();
+  </script>
+</body>
+</html>
